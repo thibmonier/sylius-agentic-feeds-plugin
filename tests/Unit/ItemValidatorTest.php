@@ -43,7 +43,7 @@ final class ItemValidatorTest extends TestCase
 
         $issues = ItemValidator::validate($item, self::MAX_LENGTHS, self::REQUIRED);
 
-        $titleIssues = array_values(array_filter($issues, fn (Issue $i) => $i->field === 'title' && $i->code === Issue::MISSING_FIELD));
+        $titleIssues = array_values(array_filter($issues, fn (Issue $i): bool => $i->field === 'title' && $i->code === Issue::MISSING_FIELD));
         self::assertCount(1, $titleIssues);
         self::assertTrue($titleIssues[0]->isError());
     }
@@ -55,7 +55,7 @@ final class ItemValidatorTest extends TestCase
 
         $issues = ItemValidator::validate($item, self::MAX_LENGTHS, self::REQUIRED);
 
-        $imgIssues = array_values(array_filter($issues, fn (Issue $i) => $i->field === 'image' && $i->code === Issue::MISSING_FIELD));
+        $imgIssues = array_values(array_filter($issues, fn (Issue $i): bool => $i->field === 'image' && $i->code === Issue::MISSING_FIELD));
         self::assertCount(1, $imgIssues);
     }
 
@@ -66,7 +66,7 @@ final class ItemValidatorTest extends TestCase
 
         $issues = ItemValidator::validate($item, self::MAX_LENGTHS, ['brand']);
 
-        self::assertCount(1, array_filter($issues, fn (Issue $i) => $i->field === 'brand' && $i->code === Issue::MISSING_FIELD));
+        self::assertCount(1, array_filter($issues, fn (Issue $i): bool => $i->field === 'brand' && $i->code === Issue::MISSING_FIELD));
     }
 
     #[Test]
@@ -76,7 +76,7 @@ final class ItemValidatorTest extends TestCase
 
         $issues = ItemValidator::validate($item, self::MAX_LENGTHS, ['title']);
 
-        self::assertEmpty(array_filter($issues, fn (Issue $i) => $i->field === 'brand'));
+        self::assertEmpty(array_filter($issues, fn (Issue $i): bool => $i->field === 'brand'));
     }
 
     #[Test]
@@ -86,7 +86,7 @@ final class ItemValidatorTest extends TestCase
 
         $issues = ItemValidator::validate($item, self::MAX_LENGTHS, []);
 
-        $titleIssues = array_values(array_filter($issues, fn (Issue $i) => $i->field === 'title' && $i->code === Issue::TOO_LONG));
+        $titleIssues = array_values(array_filter($issues, fn (Issue $i): bool => $i->field === 'title' && $i->code === Issue::TOO_LONG));
         self::assertCount(1, $titleIssues);
         self::assertFalse($titleIssues[0]->isError());
     }
@@ -98,7 +98,7 @@ final class ItemValidatorTest extends TestCase
 
         $issues = ItemValidator::validate($item, self::MAX_LENGTHS, []);
 
-        $descIssues = array_values(array_filter($issues, fn (Issue $i) => $i->field === 'description' && $i->code === Issue::TOO_LONG));
+        $descIssues = array_values(array_filter($issues, fn (Issue $i): bool => $i->field === 'description' && $i->code === Issue::TOO_LONG));
         self::assertCount(1, $descIssues);
         self::assertFalse($descIssues[0]->isError());
     }
@@ -110,7 +110,7 @@ final class ItemValidatorTest extends TestCase
 
         $issues = ItemValidator::validate($item, self::MAX_LENGTHS, []);
 
-        $priceIssues = array_values(array_filter($issues, fn (Issue $i) => $i->code === Issue::MISSING_PRICE));
+        $priceIssues = array_values(array_filter($issues, fn (Issue $i): bool => $i->code === Issue::MISSING_PRICE));
         self::assertCount(1, $priceIssues);
         self::assertTrue($priceIssues[0]->isError());
     }
@@ -122,7 +122,7 @@ final class ItemValidatorTest extends TestCase
 
         $issues = ItemValidator::validate($item, self::MAX_LENGTHS, []);
 
-        self::assertNotEmpty(array_filter($issues, fn (Issue $i) => $i->code === Issue::MISSING_PRICE));
+        self::assertNotEmpty(array_filter($issues, fn (Issue $i): bool => $i->code === Issue::MISSING_PRICE));
     }
 
     #[Test]
@@ -132,7 +132,7 @@ final class ItemValidatorTest extends TestCase
 
         $issues = ItemValidator::validate($item, self::MAX_LENGTHS, []);
 
-        $gtinIssues = array_values(array_filter($issues, fn (Issue $i) => $i->code === Issue::INVALID_GTIN));
+        $gtinIssues = array_values(array_filter($issues, fn (Issue $i): bool => $i->code === Issue::INVALID_GTIN));
         self::assertCount(1, $gtinIssues);
         self::assertFalse($gtinIssues[0]->isError());
     }
@@ -140,11 +140,11 @@ final class ItemValidatorTest extends TestCase
     #[Test]
     public function noIdentifiersReturnsWarning(): void
     {
-        $item = FeedItems::item(gtin: null, mpn: null);
+        $item = FeedItems::item(gtin: null);
 
         $issues = ItemValidator::validate($item, self::MAX_LENGTHS, []);
 
-        $idIssues = array_values(array_filter($issues, fn (Issue $i) => $i->code === Issue::NO_IDENTIFIERS));
+        $idIssues = array_values(array_filter($issues, fn (Issue $i): bool => $i->code === Issue::NO_IDENTIFIERS));
         self::assertCount(1, $idIssues);
         self::assertFalse($idIssues[0]->isError());
     }
@@ -156,8 +156,8 @@ final class ItemValidatorTest extends TestCase
 
         $issues = ItemValidator::validate($item, self::MAX_LENGTHS, []);
 
-        self::assertEmpty(array_filter($issues, fn (Issue $i) => $i->code === Issue::INVALID_GTIN));
-        self::assertEmpty(array_filter($issues, fn (Issue $i) => $i->code === Issue::NO_IDENTIFIERS));
+        self::assertEmpty(array_filter($issues, fn (Issue $i): bool => $i->code === Issue::INVALID_GTIN));
+        self::assertEmpty(array_filter($issues, fn (Issue $i): bool => $i->code === Issue::NO_IDENTIFIERS));
     }
 
     #[Test]

@@ -13,7 +13,7 @@ final class FeedItemTest extends TestCase
     #[Test]
     public function currentPriceReturnsBasePriceWhenNoSale(): void
     {
-        $item = FeedItems::item(price: 2500, salePrice: null);
+        $item = FeedItems::item(price: 2500);
 
         self::assertSame(2500, $item->currentPrice());
     }
@@ -38,7 +38,7 @@ final class FeedItemTest extends TestCase
     #[Test]
     public function hasNoIdentifierWhenNoGtinNoMpnNoFlags(): void
     {
-        $item = FeedItems::item(gtin: null, mpn: null, sharedIdentifierIgnored: false);
+        $item = FeedItems::item(gtin: null, sharedIdentifierIgnored: false);
 
         self::assertTrue($item->hasNoIdentifier());
     }
@@ -46,7 +46,7 @@ final class FeedItemTest extends TestCase
     #[Test]
     public function hasNoIdentifierFalseWhenGtinPresent(): void
     {
-        $item = FeedItems::item(gtin: '4006381333931', mpn: null);
+        $item = FeedItems::item(gtin: '4006381333931');
 
         self::assertFalse($item->hasNoIdentifier());
     }
@@ -62,7 +62,7 @@ final class FeedItemTest extends TestCase
     #[Test]
     public function hasNoIdentifierFalseWhenSharedIdentifierIgnored(): void
     {
-        $item = FeedItems::item(gtin: null, mpn: null, sharedIdentifierIgnored: true);
+        $item = FeedItems::item(gtin: null, sharedIdentifierIgnored: true);
 
         self::assertFalse($item->hasNoIdentifier());
     }
@@ -70,7 +70,7 @@ final class FeedItemTest extends TestCase
     #[Test]
     public function hasNoIdentifierFalseWhenIdentifierWithheld(): void
     {
-        $item = FeedItems::item(gtin: null, mpn: null, sharedIdentifierIgnored: false);
+        $item = FeedItems::item(gtin: null, sharedIdentifierIgnored: false);
         $withoutGtin = $item->withoutGtin();
 
         self::assertFalse($withoutGtin->hasNoIdentifier());
