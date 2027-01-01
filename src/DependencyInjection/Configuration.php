@@ -32,7 +32,7 @@ final class Configuration implements ConfigurationInterface
             ->addDefaultsIfNotSet()
             ->children()
                 ->arrayNode('storage')
-                    ->info('Where generated files are written. "local": a directory; "flysystem": a League\Flysystem\FilesystemOperator service (e.g. from league/flysystem-bundle).')
+                    ->info('Where generated files are written. "local": a directory; "flysystem": a ' . \League\Flysystem\FilesystemOperator::class . ' service (e.g. from league/flysystem-bundle).')
                     ->addDefaultsIfNotSet()
                     ->children()
                         ->enumNode('adapter')->values(['local', 'flysystem'])->defaultValue('local')->end()
